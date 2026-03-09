@@ -43,8 +43,13 @@ export class UserService {
         // Transfomar del DTO al User
         const newUser = this.userRepository.create({
             ...createUseDto,
+            role,
         });
 
         return this.userRepository.save(newUser);
+    }
+
+    findById(id: number) {
+        return this.userRepository.findOneBy({ id });
     }
 }
