@@ -20,6 +20,10 @@ export class UserService {
         return this.userRepository.find();
     }
 
+    findById(id: number) {
+        return this.userRepository.findOneBy({ id });
+    }
+
     async update(id: number, updateUserDto: UpdateUserDto) {
         await this.userRepository.update(id, updateUserDto);
         return this.userRepository.findOneBy({ id });
@@ -47,9 +51,5 @@ export class UserService {
         });
 
         return this.userRepository.save(newUser);
-    }
-
-    findById(id: number) {
-        return this.userRepository.findOneBy({ id });
     }
 }

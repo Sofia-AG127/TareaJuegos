@@ -22,7 +22,7 @@ export class RoleController {
         return this.roleService.create(createRoleDto)
     }
 
-    @Patch('id')
+    @Patch(':id')
     update(@Param('id') id: string, @Body() updateRoleDto: UpdateRoleDto) {
         return this.roleService.update(+id, updateRoleDto)
     }
